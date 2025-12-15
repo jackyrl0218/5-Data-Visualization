@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2022 World Cup — Correlation Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>2022 FIFA World Cup — Correlation Explorer</h1>
+      <p>
+        Compare different stats against goals. Hover points for match details.
+        Filter by result, and switch between flags or W/D/L colors.
+      </p>
+    </header>
+
+    <section class="controls">
+      <div class="control">
+        <label for="xMetric">X metric</label>
+        <select id="xMetric">
+          <option value="possession" selected>Possession (%)</option>
+          <option value="shots">Shots (Total Attempts)</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="resultFilter">Result filter</label>
+        <select id="resultFilter">
+          <option value="ALL" selected>All (W/D/L)</option>
+          <option value="W">Wins only</option>
+          <option value="D">Draws only</option>
+          <option value="L">Losses only</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="pointStyleMode">Point style</label>
+        <select id="pointStyleMode">
+          <option value="flags" selected>Flags</option>
+          <option value="colors">Colors (W/D/L)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <canvas id="chart" aria-label="Scatter plot chart" role="img"></canvas>
+    </section>
+
+    <footer class="foot">
+      <small>
+        Chart.js scatter plot • Data: <code>data.json</code> (generated from <code>Fifa_world_cup_matches.csv</code>)
+      </small>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
